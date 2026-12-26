@@ -8,7 +8,6 @@ using binary = encoding.binary_package;
 using sync = sync_package;
 using time = time_package;
 using encoding;
-using static uuid_package;
 
 partial class uuid_package {
 
@@ -26,9 +25,7 @@ internal static uint64 lasttime;
 internal static uint16 clockSeq;
 internal static Func<time.Time> timeNow = time.Now;
 
-} partial class uuidᴛTime {
-
-public static (int64 sec, int64 nsec) UnixTime(this Time t) {
+internal static (int64 sec, int64 nsec) UnixTime⁔(/*this*/ Time t) {
     int64 sec = default;
     int64 nsec = default;
 
@@ -38,20 +35,13 @@ public static (int64 sec, int64 nsec) UnixTime(this Time t) {
     return (sec, nsec);
 }
 
-} partial class uuid_package {
+public static (Time, uint16, error) GetTime() { GoFrame ᒐ = default; try {
+    defer(ᏑtimeMu.Unlock, ref ᒐ);
+    ᏑtimeMu.Lock();
+    return getTime();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static (Time, uint16, error) GetTime() {
-    GoFrame ᒐ = default;
-    try {
-        defer(ᏑtimeMu.Unlock, ref ᒐ);
-        ᏑtimeMu.Lock();
-        return getTime();
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static (Time, uint16, error) getTime() {
+internal static partial (Time, uint16, error) getTime() {
     var t = timeNow();
 
     if (clockSeq == 0) {
@@ -66,16 +56,11 @@ internal static (Time, uint16, error) getTime() {
     return ((Time)(int64)now, clockSeq, default);
 }
 
-public static nint ClockSequence() {
-    GoFrame ᒐ = default;
-    try {
-        defer(ᏑtimeMu.Unlock, ref ᒐ);
-        ᏑtimeMu.Lock();
-        return clockSequence();
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+public static nint ClockSequence() { GoFrame ᒐ = default; try {
+    defer(ᏑtimeMu.Unlock, ref ᒐ);
+    ᏑtimeMu.Lock();
+    return clockSequence();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static nint clockSequence() {
     if (clockSeq == 0) {
@@ -84,16 +69,11 @@ internal static nint clockSequence() {
     return (nint)((uint16)(clockSeq & 0x3fff));
 }
 
-public static void SetClockSequence(nint seq) {
-    GoFrame ᒐ = default;
-    try {
-        defer(ᏑtimeMu.Unlock, ref ᒐ);
-        ᏑtimeMu.Lock();
-        setClockSequence(seq);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+public static void SetClockSequence(nint seq) { GoFrame ᒐ = default; try {
+    defer(ᏑtimeMu.Unlock, ref ᒐ);
+    ᏑtimeMu.Lock();
+    setClockSequence(seq);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void setClockSequence(nint seq) {
     if (seq == -1) {
@@ -108,9 +88,7 @@ internal static void setClockSequence(nint seq) {
     }
 }
 
-} partial class uuidᴛUUID {
-
-public static Time Time(this UUID uuid) {
+internal static Time Time⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     Time t = default;
@@ -136,10 +114,10 @@ public static Time Time(this UUID uuid) {
     return t;
 }
 
-public static nint ClockSequence(this UUID uuid) {
+internal static nint ClockSequence⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     return (nint)binary.BigEndian.Uint16(uuid[8..10]) & 0x3fff;
 }
 
-} // end uuidᴛUUID
+} // end uuid_package

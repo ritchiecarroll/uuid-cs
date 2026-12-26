@@ -7,13 +7,10 @@ namespace go.github.com.google;
 using driver = database.sql.driver_package;
 using fmt = fmt_package;
 using database.sql;
-using static uuid_package;
 
 partial class uuid_package {
 
-} partial class uuidᴛUUID {
-
-public static error Scan(this ref UUID uuid, any src) {
+internal static error Scan⁔(/*this*/ ref UUID uuid, any src) {
     switch (src.type()) {
     case null: {
         return default;
@@ -50,10 +47,10 @@ public static error Scan(this ref UUID uuid, any src) {
     return default;
 }
 
-public static (driverꓸValue, error) Value(this UUID uuid) {
+internal static (driverꓸValue, error) Value⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     return (uuid.String(), default);
 }
 
-} // end uuidᴛUUID
+} // end uuid_package

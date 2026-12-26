@@ -11,10 +11,14 @@
 
 // <ImportedTypeAliases>
 global using driverꓸValue = object;
+using driver = go.database.sql.driver_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.google.uuid_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -55,23 +59,26 @@ using static go.github.com.google.uuid_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/dce.go", "dce.cs", "ABRAgoKCgoKUroKugsqiqqLGgpSkpKQ=")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/dce.go", "dce.cs", "ABNAgoKCgoKUroKugqqiqqKmgpSkpKQ=")]
 [assembly: GoPositionMap("github.com/google/uuid@v1.6.0/hash.go", "hash.cs", "AA8e0tLS2AAFFqKCgoKCgoKCgq6irqI=")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/marshal.go", "marshal.cs", "AA0UooKCqIKCgpSCqKKogoKUgg==")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/node.go", "node.cs", "ABEqooKCAAUSooKC1oKCgoKCrIKCgpSqooKCgpSC3KKClIKCgoL6ooKC")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/marshal.go", "marshal.cs", "AAoUooKCqIKCgpSCqKKogoKUgg==")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/node.go", "node.cs", "ABAqgoKCAAISgoKCpoKCgoKCrIKCgpSqgoKCgpSCrIKClIKCgoKqooKC")]
 [assembly: GoPositionMap("github.com/google/uuid@v1.6.0/node_net.go", "node_net.cs", "AAwmgoKCgoKmgoKm")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/null.go", "null.cs", "ABAcAAgqgoKipoKCgqaCqKKClqiigqaogoKUgoKoooKmqIKCgoKUgoKoooKmqKKCgpSCgg==")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/sql.go", "sql.cs", "AA8egpSogqiCgqa4gqqClMamrKI=")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/time.go", "time.cs", "ABo8urKCgoLMooKC1oKWgpSYgpSCAAIUooKC1oKClKqigoKipIKCgoKUgoKC3KKClIK0grSCgoK0qqI=")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/null.go", "null.cs", "AA8cAAYqgoKipoKCgqaCqKKClqiigqaogoKUgoKoooKmqIKCgoKUgoKoooKmqKKCgpSCgg==")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/sql.go", "sql.cs", "AAwegpSogqiCgqa4gqqClMamrKI=")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/time.go", "time.cs", "ABk8mrKCgoKsgoKCpoKWgpSYgpSCAAIUgoKCpoKClKqCgoKClIKCgoKUgoKCvKKClIK0grSCgoK0qqI=")]
 [assembly: GoPositionMap("github.com/google/uuid@v1.6.0/util.go", "util.cs", "AAoYgoK6ABIogoKC")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/uuid.go", "uuid.cs", "ACJQAAwSgsiCggACGIKCzIKUuLiCgoKCpqSogpTugoKUlKiCgsaClLS0goKCgqakqIKU7oKClJSqgoKClKqygqiigpQAAhKCzIKUuIKUuIKCgtqogoKUgoLKyqKCgqqigoKCxqKCgoKCgoKCgsiilKSkpMqixoKClMaClKSkpKSkAAQSgoKClAACHIIAAhKigoKCouyCgqKU")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/uuid.go", "uuid.cs", "ACJQAAoSgqiCggACGIKCzIKUuLiCgoKCpqSogpTugoKUlKiCgsaClLS0goKCgqakqIKU7oKClJSqgoKClKqygqiigpQAAhKCzIKUuIKUuIKCgtqogoKUgoLKqqKCgqqigoKCpqKCgoKCgoKCgqiilKSkpMqipoKClKaClKSkpKSkAAISgoKClAACHIIAAhKCgoKCgryCgqKU")]
 [assembly: GoPositionMap("github.com/google/uuid@v1.6.0/version1.go", "version1.cs", "AAsmgoKCgqaCgoKUgoKClIKClIKU")]
 [assembly: GoPositionMap("github.com/google/uuid@v1.6.0/version4.go", "version4.cs", "AAoagr6CAAMigoKUqIKCgoKUgoKmgoKCgoKCgpSUgoKUgoI=")]
 [assembly: GoPositionMap("github.com/google/uuid@v1.6.0/version6.go", "version6.cs", "AAsqgoKCggACIoKUgpSCgpSClA==")]
-[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/version7.go", "version7.cs", "AAsugoKClIKsgoKCpoKsAAAclJSCgoKCgpSCAAYcwoKUgoSCgoKCgpSC")]
+[assembly: GoPositionMap("github.com/google/uuid@v1.6.0/version7.go", "version7.cs", "AAsugoKClIKsgoKCpoKsAAAclJSCgoKCgpSCAAYcgoKUgoSCgoKCgpSC")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.google;
+
+using static go.github.com.google.uuid_package;
+using driver = go.database.sql.driver_package;
 
 [GoPackage("uuid", ImportPath = "github.com/google/uuid")]
 public static partial class uuid_package
@@ -85,13 +92,20 @@ public static partial class uuid_package
     // <TypeAccessibility>
     internal partial struct invalidLengthError {}
     public partial struct Domain {}
-    [GoValueClone("UUID")] public partial struct NullUUID {}
+    [GoBoxViews] [GoValueClone("UUID")] public partial struct NullUUID {}
     public partial struct Time {}
     public partial struct UUID {}
     public partial struct UUIDs {}
     public partial struct Variant {}
     public partial struct Version {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -127,12 +141,64 @@ public static partial class uuid_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(uuid_package.Domain)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛDomain;
-[GoMethodHost(typeof(uuid_package.NullUUID)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛNullUUID;
-[GoMethodHost(typeof(uuid_package.Time)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛTime;
-[GoMethodHost(typeof(uuid_package.UUID)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛUUID;
-[GoMethodHost(typeof(uuid_package.UUIDs)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛUUIDs;
-[GoMethodHost(typeof(uuid_package.Variant)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛVariant;
-[GoMethodHost(typeof(uuid_package.Version)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛVersion;
-[GoMethodHost(typeof(uuid_package.invalidLengthError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class uuidᴛinvalidLengthError;
+[GoMethodHost(typeof(uuid_package.Domain)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛDomain;
+[GoMethodHost(typeof(uuid_package.NullUUID)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛNullUUID;
+[GoMethodHost(typeof(uuid_package.Time)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛTime;
+[GoMethodHost(typeof(uuid_package.UUID)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛUUID;
+[GoMethodHost(typeof(uuid_package.UUIDs)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛUUIDs;
+[GoMethodHost(typeof(uuid_package.Variant)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛVariant;
+[GoMethodHost(typeof(uuid_package.Version)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛVersion;
+[GoMethodHost(typeof(uuid_package.invalidLengthError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class uuidᴛinvalidLengthError;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class uuidᴛDomain {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Domain d) => uuid_package.String⁔(d);
+}
+partial class uuidᴛNullUUID {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Scan(this ref NullUUID nu, any value) => uuid_package.Scan⁔(ref nu, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (driverꓸValue, error) Value(this NullUUID nu) => uuid_package.Value⁔(nu);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalBinary(this NullUUID nu) => uuid_package.MarshalBinary⁔(nu);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalBinary(this ref NullUUID nu, slice<byte> data) => uuid_package.UnmarshalBinary⁔(ref nu, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalText(this NullUUID nu) => uuid_package.MarshalText⁔(nu);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalText(this ref NullUUID nu, slice<byte> data) => uuid_package.UnmarshalText⁔(ref nu, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalJSON(this NullUUID nu) => uuid_package.MarshalJSON⁔(nu);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalJSON(this ж<NullUUID> Ꮡnu, slice<byte> data) => uuid_package.UnmarshalJSON⁔(Ꮡnu, data);
+}
+partial class uuidᴛTime {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (int64 sec, int64 nsec) UnixTime(this Time t) => uuid_package.UnixTime⁔(t);
+}
+partial class uuidᴛUUID {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Domain Domain(this UUID uuid) => uuid_package.Domain⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint32 ID(this UUID uuid) => uuid_package.ID⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalText(this UUID uuid) => uuid_package.MarshalText⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalText(this ref UUID uuid, slice<byte> data) => uuid_package.UnmarshalText⁔(ref uuid, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalBinary(this UUID uuid) => uuid_package.MarshalBinary⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalBinary(this ref UUID uuid, slice<byte> data) => uuid_package.UnmarshalBinary⁔(ref uuid, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<byte> NodeID(this UUID uuid) => uuid_package.NodeID⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Scan(this ref UUID uuid, any src) => uuid_package.Scan⁔(ref uuid, src);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (driverꓸValue, error) Value(this UUID uuid) => uuid_package.Value⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Time Time(this UUID uuid) => uuid_package.Time⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint ClockSequence(this UUID uuid) => uuid_package.ClockSequence⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this UUID uuid) => uuid_package.String⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string URN(this UUID uuid) => uuid_package.URN⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Variant Variant(this UUID uuid) => uuid_package.Variant⁔(uuid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Version Version(this UUID uuid) => uuid_package.Version⁔(uuid);
+}
+partial class uuidᴛUUIDs {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> Strings(this UUIDs uuids) => uuid_package.Strings⁔(uuids);
+}
+partial class uuidᴛVariant {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Variant v) => uuid_package.String⁔(v);
+}
+partial class uuidᴛVersion {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Version v) => uuid_package.String⁔(v);
+}
+partial class uuidᴛinvalidLengthError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this invalidLengthError err) => uuid_package.Error⁔(err);
+}
+// </MethodForwarders>

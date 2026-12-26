@@ -8,7 +8,6 @@ using binary = encoding.binary_package;
 using fmt = fmt_package;
 using os = os_package;
 using encoding;
-using static uuid_package;
 
 partial class uuid_package {
 
@@ -36,23 +35,19 @@ public static (UUID, error) NewDCEGroup() {
     return NewDCESecurity(Group, (uint32)os.Getgid());
 }
 
-} partial class uuidᴛUUID {
-
-public static Domain Domain(this UUID uuid) {
+internal static Domain Domain⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     return (Domain)uuid[9];
 }
 
-public static uint32 ID(this UUID uuid) {
+internal static uint32 ID⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     return binary.BigEndian.Uint32(uuid[0..4]);
 }
 
-} partial class uuidᴛDomain {
-
-public static @string String(this Domain d) {
+internal static @string String⁔(/*this*/ Domain d) {
     switch (d) {
     case var ᴛ when ᴛ == Person: {
         return "Person";
@@ -67,4 +62,4 @@ public static @string String(this Domain d) {
     return fmt.Sprintf("Domain%d"u8, (nint)d);
 }
 
-} // end uuidᴛDomain
+} // end uuid_package

@@ -5,7 +5,6 @@
 namespace go.github.com.google;
 
 using sync = sync_package;
-using static uuid_package;
 
 partial class uuid_package {
 
@@ -15,27 +14,17 @@ internal static @string ifname;
 internal static array<byte> nodeID = new(6);
 internal static array<byte> zeroID = new(6);
 
-public static @string NodeInterface() {
-    GoFrame ᒐ = default;
-    try {
-        defer(ᏑnodeMu.Unlock, ref ᒐ);
-        ᏑnodeMu.Lock();
-        return ifname;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+public static @string NodeInterface() { GoFrame ᒐ = default; try {
+    defer(ᏑnodeMu.Unlock, ref ᒐ);
+    ᏑnodeMu.Lock();
+    return ifname;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static bool SetNodeInterface(@string name) {
-    GoFrame ᒐ = default;
-    try {
-        defer(ᏑnodeMu.Unlock, ref ᒐ);
-        ᏑnodeMu.Lock();
-        return setNodeInterface(name);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+public static bool SetNodeInterface(@string name) { GoFrame ᒐ = default; try {
+    defer(ᏑnodeMu.Unlock, ref ᒐ);
+    ᏑnodeMu.Lock();
+    return setNodeInterface(name);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static bool setNodeInterface(@string name) {
     var (iname, addr) = getHardwareInterface(name);
@@ -53,40 +42,28 @@ internal static bool setNodeInterface(@string name) {
     return false;
 }
 
-public static slice<byte> NodeID() {
-    GoFrame ᒐ = default;
-    try {
-        defer(ᏑnodeMu.Unlock, ref ᒐ);
-        ᏑnodeMu.Lock();
-        if (nodeID == zeroID) {
-            setNodeInterface("");
-        }
-        var nid = nodeID.Clone();
-        return nid[..];
+public static slice<byte> NodeID() { GoFrame ᒐ = default; try {
+    defer(ᏑnodeMu.Unlock, ref ᒐ);
+    ᏑnodeMu.Lock();
+    if (nodeID == zeroID) {
+        setNodeInterface("");
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var nid = nodeID.Clone();
+    return nid[..];
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static bool SetNodeID(slice<byte> id) {
-    GoFrame ᒐ = default;
-    try {
-        if (len(id) < 6) {
-            return false;
-        }
-        defer(ᏑnodeMu.Unlock, ref ᒐ);
-        ᏑnodeMu.Lock();
-        copy(nodeID[..], id);
-        ifname = "user";
-        return true;
+public static bool SetNodeID(slice<byte> id) { GoFrame ᒐ = default; try {
+    if (len(id) < 6) {
+        return false;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(ᏑnodeMu.Unlock, ref ᒐ);
+    ᏑnodeMu.Lock();
+    copy(nodeID[..], id);
+    ifname = "user";
+    return true;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-} partial class uuidᴛUUID {
-
-public static slice<byte> NodeID(this UUID uuid) {
+internal static slice<byte> NodeID⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     array<byte> node = new(6);
@@ -94,4 +71,4 @@ public static slice<byte> NodeID(this UUID uuid) {
     return node[..];
 }
 
-} // end uuidᴛUUID
+} // end uuid_package

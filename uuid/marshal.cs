@@ -5,13 +5,10 @@
 namespace go.github.com.google;
 
 using fmt = fmt_package;
-using static uuid_package;
 
 partial class uuid_package {
 
-} partial class uuidᴛUUID {
-
-public static (slice<byte>, error) MarshalText(this UUID uuid) {
+internal static (slice<byte>, error) MarshalText⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     array<byte> js = new(36);
@@ -19,7 +16,7 @@ public static (slice<byte>, error) MarshalText(this UUID uuid) {
     return (js[..], default);
 }
 
-public static error UnmarshalText(this ref UUID uuid, slice<byte> data) {
+internal static error UnmarshalText⁔(/*this*/ ref UUID uuid, slice<byte> data) {
     var (id, err) = ParseBytes(data);
     if (err != nil) {
         return err;
@@ -28,13 +25,13 @@ public static error UnmarshalText(this ref UUID uuid, slice<byte> data) {
     return default;
 }
 
-public static (slice<byte>, error) MarshalBinary(this UUID uuid) {
+internal static (slice<byte>, error) MarshalBinary⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     return (uuid[..], default);
 }
 
-public static error UnmarshalBinary(this ref UUID uuid, slice<byte> data) {
+internal static error UnmarshalBinary⁔(/*this*/ ref UUID uuid, slice<byte> data) {
     if (len(data) != 16) {
         return fmt.Errorf("invalid UUID (got %d bytes)"u8, len(data));
     }
@@ -42,4 +39,4 @@ public static error UnmarshalBinary(this ref UUID uuid, slice<byte> data) {
     return default;
 }
 
-} // end uuidᴛUUID
+} // end uuid_package

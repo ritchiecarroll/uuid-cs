@@ -8,13 +8,13 @@ using io = io_package;
 
 partial class uuid_package {
 
-internal static void randomBits(slice<byte> b) {
+internal static partial void randomBits(slice<byte> b) {
     var (_, err) = io.ReadFull(rander, b); if (err != nil) {
         throw panic(err.Error());
     }
 }
 
-[GoLazy] partial class lazyᴛxvalues { internal static array<byte> xvalues = new byte[]{
+[GoLazy] partial class lazyᴛxvalues { internal static array<byte> xvalues = array<byte>([
     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
@@ -31,7 +31,7 @@ internal static void randomBits(slice<byte> b) {
     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255
-}.array(); }
+]); }
 
 internal static (byte, bool) xtob(byte x1, byte x2) {
     var b1 = xvalues[x1];

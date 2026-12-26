@@ -10,7 +10,6 @@ using json = encoding.json_package;
 using fmt = fmt_package;
 using database.sql;
 using encoding;
-using static uuid_package;
 
 partial class uuid_package {
 
@@ -21,9 +20,7 @@ partial struct NullUUID {
     public bool Valid;
 }
 
-} partial class uuidᴛNullUUID {
-
-public static error Scan(this ref NullUUID nu, any value) {
+internal static error Scan⁔(/*this*/ ref NullUUID nu, any value) {
     if (value == nil) {
         ref var nuᴛ1 = ref nu.UUID;
         (var nuᴛ2, nu.Valid) = (Nil.Clone(), false);
@@ -41,7 +38,7 @@ public static error Scan(this ref NullUUID nu, any value) {
     return default;
 }
 
-public static (driverꓸValue, error) Value(this NullUUID nu) {
+internal static (driverꓸValue, error) Value⁔(/*this*/ NullUUID nu) {
     nu = nu.ΔClone();
 
     if (!nu.Valid) {
@@ -50,7 +47,7 @@ public static (driverꓸValue, error) Value(this NullUUID nu) {
     return nu.UUID.Value();
 }
 
-public static (slice<byte>, error) MarshalBinary(this NullUUID nu) {
+internal static (slice<byte>, error) MarshalBinary⁔(/*this*/ NullUUID nu) {
     nu = nu.ΔClone();
 
     if (nu.Valid) {
@@ -60,7 +57,7 @@ public static (slice<byte>, error) MarshalBinary(this NullUUID nu) {
     return (slice<byte>(default), default);
 }
 
-public static error UnmarshalBinary(this ref NullUUID nu, slice<byte> data) {
+internal static error UnmarshalBinary⁔(/*this*/ ref NullUUID nu, slice<byte> data) {
     if (len(data) != 16) {
         return fmt.Errorf("invalid UUID (got %d bytes)"u8, len(data));
     }
@@ -69,7 +66,7 @@ public static error UnmarshalBinary(this ref NullUUID nu, slice<byte> data) {
     return default;
 }
 
-public static (slice<byte>, error) MarshalText(this NullUUID nu) {
+internal static (slice<byte>, error) MarshalText⁔(/*this*/ NullUUID nu) {
     nu = nu.ΔClone();
 
     if (nu.Valid) {
@@ -79,7 +76,7 @@ public static (slice<byte>, error) MarshalText(this NullUUID nu) {
     return (jsonNull, default);
 }
 
-public static error UnmarshalText(this ref NullUUID nu, slice<byte> data) {
+internal static error UnmarshalText⁔(/*this*/ ref NullUUID nu, slice<byte> data) {
     var (id, err) = ParseBytes(data);
     if (err != nil) {
         nu.Valid = false;
@@ -90,17 +87,17 @@ public static error UnmarshalText(this ref NullUUID nu, slice<byte> data) {
     return default;
 }
 
-public static (slice<byte>, error) MarshalJSON(this NullUUID nu) {
+internal static (slice<byte>, error) MarshalJSON⁔(/*this*/ NullUUID nu) {
     nu = nu.ΔClone();
 
     if (nu.Valid) {
-        return json.Marshal(nu.UUID);
+        return json.Marshal(nu.UUID.Clone());
     }
 
     return (jsonNull, default);
 }
 
-public static error UnmarshalJSON(this ж<NullUUID> Ꮡnu, slice<byte> data) {
+internal static error UnmarshalJSON⁔(/*this*/ ж<NullUUID> Ꮡnu, slice<byte> data) {
     ref var nu = ref Ꮡnu.DerefOrNull();
 
     if (bytes.Equal(data, jsonNull)) {
@@ -112,4 +109,4 @@ public static error UnmarshalJSON(this ж<NullUUID> Ꮡnu, slice<byte> data) {
     return err;
 }
 
-} // end uuidᴛNullUUID
+} // end uuid_package

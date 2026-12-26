@@ -1,7 +1,5 @@
 # uuid
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net)
-
 An unofficial C# conversion of the Go module [`github.com/google/uuid`](https://github.com/google/uuid), produced by [go2cs](https://github.com/ritchiecarroll/go2cs) as a proof of its third-party conversion path.
 
 This repository is not affiliated with or endorsed by Google, the authors of `github.com/google/uuid`, or the Go project. Go users should use the upstream module.
@@ -17,12 +15,12 @@ This repository is not affiliated with or endorsed by Google, the authors of `gi
 ## NuGet
 
 Published as [`nugetgo.github.com.google.uuid`](https://www.nuget.org/packages/nugetgo.github.com.google.uuid) 1.6.0,
-rebuilt as 1.6.0.4 from this repository's tag `nuget-1.6.0.4`. A rebuild of the same Go version adds a fourth, revision
+rebuilt as 1.6.0.5 from this repository's tag `nuget-1.6.0.5`. A rebuild of the same Go version adds a fourth, revision
 part: `1.6.0.N`, where N counts up from 1.
 
-unofficial go2cs C# conversion of github.com/google/uuid v1.6.0, built on the Go 1.26.11 standard library; not
+unofficial go2cs C# conversion of github.com/google/uuid v1.6.0, built on the Go 1.26.12 standard library; not
 affiliated with or endorsed by Google Inc. or the Go project. Security: the Go standard library this package is built
-on includes no Go security fixes released after Go 1.26.11; review before any production use.
+on includes no Go security fixes released after Go 1.26.12; review before any production use.
 
 ## What is here
 
@@ -43,15 +41,15 @@ nearest `Directory.Build.targets` above its own directory, which is the root one
 
 ```
 cd uuid
-dotnet build -c Release -p:GoStdLibVersion=1.26.11.1
+dotnet build -c Release -p:GoStdLibVersion=1.26.12.1
 ```
 
-The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.11.1` pins the go2cs standard-library
+The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.1` pins the go2cs standard-library
 release the package was built against; without it the build takes the newest `1.26.*`.
 
 ## Provenance
 
-Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `ffaebde09e`: the go.* 1.26.11.1 release
+Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `a2444c05ce`: the go.* 1.26.12.1 release
 record with two tools commits on top (the binary-compatibility guard's break-floor rule and the go2cs badge's image
 address), whose runtime and source generators it carries unchanged. Built and packed with the .NET SDK 10.0.403. The
 module's Go tests were converted and compared at the same commit, in one unretried run: 54 matched, 0 disclosed. The

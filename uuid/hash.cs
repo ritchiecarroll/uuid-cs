@@ -43,7 +43,7 @@ public static readonly ж<UUID> ᏑMax = new StaticBox<UUID>(new UUID(new byte[]
 }.array()));
 public static ref UUID Max => ref ((StaticBox<UUID>)ᏑMax).ValueSlot;
 
-public static UUID NewHash(hash.Hash h, UUID space, slice<byte> data, nint version) {
+public static partial UUID NewHash(hash.Hash h, UUID space, slice<byte> data, nint version) {
     space = space.Clone();
 
     h.Reset();
@@ -57,13 +57,13 @@ public static UUID NewHash(hash.Hash h, UUID space, slice<byte> data, nint versi
     return uuid.Clone();
 }
 
-public static UUID NewMD5(UUID space, slice<byte> data) {
+public static partial UUID NewMD5(UUID space, slice<byte> data) {
     space = space.Clone();
 
     return NewHash(md5.New(), space, data, 3);
 }
 
-public static UUID NewSHA1(UUID space, slice<byte> data) {
+public static partial UUID NewSHA1(UUID space, slice<byte> data) {
     space = space.Clone();
 
     return NewHash(sha1.New(), space, data, 5);

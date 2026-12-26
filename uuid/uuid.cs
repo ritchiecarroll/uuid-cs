@@ -14,7 +14,6 @@ using strings = strings_package;
 using sync = sync_package;
 using crypto;
 using encoding;
-using static uuid_package;
 
 partial class uuid_package {
 
@@ -32,7 +31,8 @@ public static Variant Future => 4;
 
 internal static UntypedInt randPoolSize => /* 16 * 16 */ 256;
 
-internal static io.Reader rander = rand.Reader;
+internal static io.Reader rander;
+internal static void initᴛrander() { rander = rand.Reader; }
 internal static bool poolEnabled = false;
 internal static readonly ж<sync.Mutex> ᏑpoolMu = new StaticBox<sync.Mutex>(default(sync.Mutex));
 internal static ref sync.Mutex poolMu => ref ((StaticBox<sync.Mutex>)ᏑpoolMu).ValueSlot;
@@ -43,13 +43,9 @@ partial struct invalidLengthError {
     internal nint len;
 }
 
-} partial class uuidᴛinvalidLengthError {
-
-internal static @string Error(this invalidLengthError err) {
+internal static @string Error⁔(/*this*/ invalidLengthError err) {
     return fmt.Sprintf("invalid UUID length: %d"u8, err.len);
 }
-
-} partial class uuid_package {
 
 public static bool IsInvalidLengthError(error err) {
     var (_, ok) = err._<invalidLengthError>(ᐧ);
@@ -90,13 +86,13 @@ public static (UUID, error) Parse(@string s) {
     if (s[8] != '-' || s[13] != '-' || s[18] != '-' || s[23] != '-') {
         return (uuid.Clone(), errors.New("invalid UUID format"));
     }
-    foreach (var (i, x) in range(new nint[]{
+    foreach (var (i, x) in range(array<nint>([
         0, 2, 4, 6,
         9, 11,
         14, 16,
         19, 21,
         24, 26, 28, 30, 32, 34
-    }.array())) {
+    ]))) {
         var (v, ok) = xtob(s[x], s[x + 1]);
         if (!ok) {
             return (uuid.Clone(), errors.New("invalid UUID format"));
@@ -140,13 +136,13 @@ public static (UUID, error) ParseBytes(slice<byte> b) {
     if (b[8] != '-' || b[13] != '-' || b[18] != '-' || b[23] != '-') {
         return (uuid.Clone(), errors.New("invalid UUID format"));
     }
-    foreach (var (i, x) in range(new nint[]{
+    foreach (var (i, x) in range(array<nint>([
         0, 2, 4, 6,
         9, 11,
         14, 16,
         19, 21,
         24, 26, 28, 30, 32, 34
-    }.array())) {
+    ]))) {
         var (v, ok) = xtob(b[x], b[x + 1]);
         if (!ok) {
             return (uuid.Clone(), errors.New("invalid UUID format"));
@@ -156,7 +152,7 @@ public static (UUID, error) ParseBytes(slice<byte> b) {
     return (uuid.Clone(), default);
 }
 
-public static UUID MustParse(@string s) {
+public static partial UUID MustParse(@string s) {
     var (uuid, err) = Parse(s);
     if (err != nil) {
         throw panic(@"uuid: Parse(" + s + @"): " + err.Error());
@@ -227,9 +223,7 @@ public static error Validate(@string s) {
     return default;
 }
 
-} partial class uuidᴛUUID {
-
-public static @string String(this UUID uuid) {
+internal static @string String⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     array<byte> buf = new(36);
@@ -237,7 +231,7 @@ public static @string String(this UUID uuid) {
     return (@string)(buf[..]);
 }
 
-public static @string URN(this UUID uuid) {
+internal static @string URN⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     array<byte> buf = new(45); /* 36 + 9 */
@@ -245,8 +239,6 @@ public static @string URN(this UUID uuid) {
     encodeHex(buf[9..], uuid);
     return (@string)(buf[..]);
 }
-
-} partial class uuid_package {
 
 internal static void encodeHex(slice<byte> dst, UUID uuid) {
     uuid = uuid.Clone();
@@ -262,9 +254,7 @@ internal static void encodeHex(slice<byte> dst, UUID uuid) {
     hex.Encode(dst[24..], uuid[10..]);
 }
 
-} partial class uuidᴛUUID {
-
-public static Variant Variant(this UUID uuid) {
+internal static Variant Variant⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     switch (ᐧ) {
@@ -283,24 +273,20 @@ public static Variant Variant(this UUID uuid) {
 
 }
 
-public static Version Version(this UUID uuid) {
+internal static Version Version⁔(/*this*/ UUID uuid) {
     uuid = uuid.Clone();
 
     return (Version)(uuid[6] >> 4);
 }
 
-} partial class uuidᴛVersion {
-
-public static @string String(this Version v) {
+internal static @string String⁔(/*this*/ Version v) {
     if (v > 15) {
         return fmt.Sprintf("BAD_VERSION_%d"u8, v);
     }
     return fmt.Sprintf("VERSION_%d"u8, v);
 }
 
-} partial class uuidᴛVariant {
-
-public static @string String(this Variant v) {
+internal static @string String⁔(/*this*/ Variant v) {
     switch (v) {
     case var ᴛ when ᴛ == RFC4122: {
         return "RFC4122";
@@ -321,8 +307,6 @@ public static @string String(this Variant v) {
     return fmt.Sprintf("BadVariant%d"u8, (nint)v);
 }
 
-} partial class uuid_package {
-
 public static void SetRand(io.Reader r) {
     if (r == nil) {
         rander = rand.Reader;
@@ -335,23 +319,16 @@ public static void EnableRandPool() {
     poolEnabled = true;
 }
 
-public static void DisableRandPool() {
-    GoFrame ᒐ = default;
-    try {
-        poolEnabled = false;
-        defer(ᏑpoolMu.Unlock, ref ᒐ);
-        ᏑpoolMu.Lock();
-        poolPos = randPoolSize;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+public static void DisableRandPool() { GoFrame ᒐ = default; try {
+    poolEnabled = false;
+    defer(ᏑpoolMu.Unlock, ref ᒐ);
+    ᏑpoolMu.Lock();
+    poolPos = randPoolSize;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial struct UUIDs /*[]UUID*/;
 
-} partial class uuidᴛUUIDs {
-
-public static slice<@string> Strings(this UUIDs uuids) {
+internal static slice<@string> Strings⁔(/*this*/ UUIDs uuids) {
     slice<@string> uuidStrs = new slice<@string>(len(uuids));
     foreach (var (i, vᴛ1) in range<UUID>(uuids)) {
         var uuid = vᴛ1.Clone();
@@ -361,4 +338,4 @@ public static slice<@string> Strings(this UUIDs uuids) {
     return uuidStrs;
 }
 
-} // end uuidᴛUUIDs
+} // end uuid_package

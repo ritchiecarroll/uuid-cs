@@ -48,28 +48,20 @@ internal static int64 lastV7time;
 
 internal static UntypedInt nanoPerMilli => 1000000;
 
-internal static (int64 milli, int64 seq) getV7Time() {
-    int64 milli = default;
-    int64 seq = default;
-    GoFrame ᒐ = default;
-    try {
-        ᏑtimeMu.Lock();
-        defer(ᏑtimeMu.Unlock, ref ᒐ);
+internal static (int64 milli, int64 seq) getV7Time() { int64 milli = default; int64 seq = default; GoFrame ᒐ = default; try {
+    ᏑtimeMu.Lock();
+    defer(ᏑtimeMu.Unlock, ref ᒐ);
 
-        var nano = timeNow().UnixNano();
-        milli = nano / (int64)nanoPerMilli;
-        seq = (nano - milli * (int64)nanoPerMilli) >> 8;
-        var now = (milli << 12) + seq;
-        if (now <= lastV7time) {
-            now = lastV7time + 1;
-            milli = now >> 12;
-            seq = now & 0xfff;
-        }
-        lastV7time = now;
+    var nano = timeNow().UnixNano();
+    milli = nano / (int64)nanoPerMilli;
+    seq = (nano - milli * (int64)nanoPerMilli) >> 8;
+    var now = (milli << 12) + seq;
+    if (now <= lastV7time) {
+        now = lastV7time + 1;
+        milli = now >> 12;
+        seq = now & 0xfff;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (milli, seq);
-}
+    lastV7time = now;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (milli, seq); }
 
 } // end uuid_package
