@@ -9,9 +9,9 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/google/uuid` | 53 | 1 | `sha256-0d725778b702cbbb4a1275d6f83c29a18d98606955adffeccc8425aaa24b1ee6` | [index.md](index.md) |
+| `github.com/google/uuid` | 54 | 0 | `sha256-ee9d4ae98105c425b437f5657ed08f83d715f739088a11b0feb81d8a5deead04` | [index.md](index.md) |
 
-**Total: 53 matched · 1 disclosed** across 1 package(s).
+**Total: 54 matched · 0 disclosed** across 1 package(s).
 
 ## Excluded declarations
 
