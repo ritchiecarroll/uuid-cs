@@ -37,12 +37,18 @@ var (id, err) = uuid.Parse("not-a-uuid");
 Console.WriteLine(err != null ? $"error: {err.Error()}" : $"{id}");
 ```
 
-It prints (run on linux-x64 on 2026-12-28, with a rehearsal build of this package):
+It prints (run on linux-x64 on 2026-12-28, with this package):
 
 ```text
 cfbff0d1-9375-5685-968c-48ce8b15ae17
 error: invalid UUID length: 10
 ```
+
+## If something does not work
+
+Open an issue at [go2cs](https://github.com/ritchiecarroll/go2cs/issues/new/choose) with a small program, what it
+prints, and what the same program prints in Go. A fault that the Go module has too belongs to its own project. [Known
+issues](https://go2cs.net/KnownIssues.html) lists what is known, with ways around it.
 
 ## What was tested
 
@@ -86,7 +92,7 @@ and [Limitations](https://go2cs.net/Limitations.html) has the differences in gen
 
 ## Convert it yourself
 
-You need Go 1.26 and the .NET 10 SDK.
+You need the .NET 10 SDK and git. The tool brings the Go it works with.
 
 ```
 dotnet tool install -g go2cs --version 1.26.12.2
@@ -120,8 +126,8 @@ cd uuid
 dotnet build github.com.google.uuid.csproj -c Release -p:GoStdLibVersion=1.26.12.2
 ```
 
-The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.2` pins the go2cs standard-library
-release the package was built against; without it the build takes the newest `1.26.*`.
+This needs the .NET 10 SDK alone. The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.2`
+pins the go2cs standard-library release the package was built against; without it the build takes the newest `1.26.*`.
 
 ### How it was made
 
